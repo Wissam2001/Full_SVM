@@ -1,8 +1,10 @@
-import numpy as np
 import bisect
 from itertools import combinations
+import numpy as np
+from sklearn.base import BaseEstimator, ClassifierMixin
 
-class Full_SVM:
+
+class MultiClass_FullSVM(BaseEstimator, ClassifierMixin):
 
     def __init__(self, num_iterations=5, threshold=None):
         #Args:
@@ -51,7 +53,9 @@ class Full_SVM:
 
         # Error handling for empty threshold array
         if XP_threshold.size < 2:
-            raise ValueError(f"Threshold {self.threshold} is too restrictive, resulting in {XP_threshold.size} points. Cannot calculate optimal bias 'b'.")
+            raise ValueError(
+                f"Threshold {self.threshold} is too restrictive, resulting in "
+                f"{XP_threshold.size} points. Cannot calculate optimal bias 'b'.")
 
         #Initialization
         optimal_entropy = float('inf')
